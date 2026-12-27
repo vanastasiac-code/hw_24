@@ -1,0 +1,14 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  min-height: 100vh;
+}
+.title{
+    text-align: center;
+}
+.left {
+  background-color: antiquewhite;
+}
+.right {
+  background-color: bisque;
+}

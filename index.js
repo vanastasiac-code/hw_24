@@ -44,27 +44,27 @@ const books = [
 const listTitle = document.createElement('h1');
 listTitle.classList.add('title');
 listTitle.textContent = 'Список книг';
-root.insertAdjacentElement('afterbegin', listTitle);
 
 const grid = document.createElement('div');
 grid.classList.add('grid');
-root.insertAdjacentElement('beforeend', grid);
+
+root.append(listTitle, grid);
 
 const divLeft = document.createElement('div');
 divLeft.classList.add('left');
-grid.insertAdjacentElement('beforeend', divLeft);
 
 const divRight = document.createElement('div');
 divRight.classList.add('right');
-grid.insertAdjacentElement('beforeend', divRight);
+
+grid.append(divLeft, divRight);
 
 const bookList = document.createElement('ul');
-divLeft.insertAdjacentElement('afterbegin', bookList);
+divLeft.append(bookList);
 
 const markup = books
   .map(
     ({ id, title }) =>
-      `<li id=${id}><h2>${title}</h2><button>View Details</button></li>`
+      `<li id="${id}"><h2>${title}</h2><button>View Details</button></li>`
   )
   .join('');
 bookList.insertAdjacentHTML('afterbegin', markup);
